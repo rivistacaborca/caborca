@@ -947,6 +947,16 @@ body.leggendo{background:var(--a-bg)!important}
 @media(max-width:600px){.voce.con-foto{grid-template-columns:1fr 88px;column-gap:14px}.voce.con-foto .thumb{width:88px}}
 @media(min-width:1000px){.voce.con-foto{grid-template-columns:1fr 132px}.voce.con-foto .thumb{width:132px}}
 img { max-width: 100%; height: auto; }
+img[src*="acquario"] { max-width: 70% !important; display: block; margin: 0 auto; }
+p:has(img) + p:has(> em:only-child),
+p:has(img) + p > em:only-child {
+  font-family: -apple-system, Helvetica, Arial, sans-serif !important;
+  font-size: 0.8rem !important;
+  font-style: normal !important;
+  color: #888 !important;
+  line-height: 1.4 !important;
+}
+p:has(img) + p:has(> em:only-child) { margin-top: -0.6rem !important; }
 </style>
 </head>
 <body>
