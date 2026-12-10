@@ -948,6 +948,10 @@ body.leggendo{background:var(--a-bg)!important}
 @media(min-width:1000px){.voce.con-foto{grid-template-columns:1fr 132px}.voce.con-foto .thumb{width:132px}}
 img { max-width: 100%; height: auto; }
 .testo p > img{display:block;width:100%;height:auto;margin:1.8em 0 0}
+.testo .epigrafe{margin:0 0 2.4em auto;max-width:22em;text-align:right;font-family:var(--libro);font-style:italic;font-size:.9em;line-height:1.6;color:var(--a-tenue)}
+.testo .epigrafe p{margin:0}
+.testo .epigrafe .epigrafe-fonte{margin-top:.7em;font-style:normal;font-size:.82em}
+@media (max-width:700px){.testo .epigrafe{max-width:85%}}
 </style>
 </head>
 <body>
@@ -1906,6 +1910,11 @@ function mdInline(s){
    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
    .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/(^|[\s(])_([^_\n]+)_(?=$|[\s.,;:!?)])/g,'$1<i>$2</i>');
 }
+function epigrafeHTML(x){
+  const v=String(x.epigrafe||'').replace(/\r/g,'').trim();if(!v)return '';
+  const f=String(x.fonte_epigrafe||'').trim();
+  return `<div class="epigrafe"><p>${v.split('\n').map(r=>mdInline(r.trim())).join('<br>')}</p>${f?`<p class="epigrafe-fonte">${mdInline(f)}</p>`:''}</div>`;
+}
 function mdHTML(md,id){
   const blocchi=(md||'').replace(/\r/g,'').split(/\n\s*\n/);let h='',n=0,primo=true;
   for(let b of blocchi){b=b.trim();if(!b)continue;let m;
@@ -1930,7 +1939,7 @@ function caricaDalPannello(){
     const nuovi=lista.map(x=>{const id=slug(x.titolo);const parole=(x.corpo||'').split(/\s+/).length;
       return {id,num:'',cat:x.rubrica||'saggio',tit:x.titolo,aut:x.autore||'',dek:x.sottotitolo||'',
         data:x.data?giorno(x.data).toLocaleDateString('it-IT'):'',min:x.minuti||Math.max(1,Math.round(parole/200)),
-        cover:x.copertina?{k:x.copertina,did:x.didascalia_copertina||''}:null,audio:x.audio||'',corpo:mdHTML(x.corpo,id)}});
+        cover:x.copertina?{k:x.copertina,did:x.didascalia_copertina||''}:null,audio:x.audio||'',corpo:epigrafeHTML(x)+mdHTML(x.corpo,id)}});
     TESTI.length=0;TESTI.push(...nuovi);aperto=TESTI[0].id;
     disegnaEvidenza();disegnaArchivio();
     let h='';try{h=window.CABORCA_TESTO||location.hash.slice(1)}catch(e){}

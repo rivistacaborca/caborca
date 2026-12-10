@@ -29,6 +29,8 @@ collections:
             fields:
               - {name: titolo, label: Titolo, widget: string}
               - {name: sottotitolo, label: "Sottotitolo (due righe per l'indice)", widget: text}
+              - {name: epigrafe, label: "Epigrafe (citazione iniziale, facoltativa): un verso per riga", widget: text, required: false}
+              - {name: fonte_epigrafe, label: "Fonte dell'epigrafe (es. autore, titolo)", widget: string, required: false}
               - name: rubrica
                 label: Rubrica
                 widget: select
