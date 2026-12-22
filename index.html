@@ -43,7 +43,7 @@ input,textarea,select{font:inherit;color:inherit}
 .segnale{background:#000;color:var(--verde);font-size:12px;letter-spacing:.14em;text-transform:uppercase;overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--h-linea)}
 .segnale .scorre{display:inline-block;padding:8px 0;animation:scorri 46s linear infinite}
 @keyframes scorri{to{transform:translateX(-50%)}}
-.h-barra{position:sticky;top:0;z-index:30;background:rgba(7,9,8,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--h-linea)}
+.h-barra{position:sticky;top:0;z-index:30;background:rgba(7,9,8,.92);border-bottom:1px solid var(--h-linea)}
 .h-barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
 .sigla{font-family:var(--mono);font-weight:600;font-size:18px;letter-spacing:.06em;cursor:pointer}
 .sigla::before{content:"●";color:var(--verde);font-size:10px;margin-right:8px;vertical-align:3px;text-shadow:0 0 6px var(--verde)}
@@ -135,7 +135,7 @@ body.leggendo #home{display:none}
 body.leggendo #articolo{display:block}
 body.leggendo{background:var(--a-bg)}
 .progresso{position:fixed;top:0;left:0;height:3px;width:0;background:var(--a-verde);z-index:60}
-.a-barra{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--a-bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--a-linea);transition:transform .3s,background .4s}
+.a-barra{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--a-bg) 93%,transparent);border-bottom:1px solid var(--a-linea);transition:transform .3s,background .4s}
 .a-barra .in{max-width:1080px;margin:0 auto;padding:0 18px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .a-barra .sigla::before{color:var(--a-verde);text-shadow:none}
 .icone{display:flex;align-items:center;gap:2px}
@@ -372,7 +372,7 @@ body.pag-manifesto .commenti,body.pag-manifesto .grazie,body.pag-manifesto #bSal
 .toast.vis{opacity:1;transform:translate(-50%,0)}
 .tabbar{display:none}
 @media (max-width:760px){
-  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(7,9,8,.96);backdrop-filter:blur(10px);border-top:1px solid var(--h-linea);padding:6px 2px calc(8px + env(safe-area-inset-bottom))}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(7,9,8,.96);border-top:1px solid var(--h-linea);padding:6px 2px calc(8px + env(safe-area-inset-bottom))}
   .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;letter-spacing:.02em;color:var(--h-tenue);padding:4px 0}
   .tabbar i{font-style:normal;font-size:20px;line-height:1.2;color:var(--h-testo);position:relative}
   .tabbar em{position:absolute;top:-3px;right:-12px;font-style:normal;font-size:10px;color:var(--h-bg);background:var(--verde);border-radius:8px;padding:0 4px;line-height:15px}
@@ -1374,8 +1374,8 @@ scegliCane('trotto');
 /* foto di prova (sul sito vero: i file caricati dal pannello) */
 const FOTO={};
 const src=k=>FOTO[k]||k;
-const fig=(k,tipo,did,alt)=>`<figure class="${tipo}"><img src="${src(k)}" alt="${alt||did}" loading="lazy"><figcaption>${did}</figcaption></figure>`;
-const galleria=(voci)=>`<div class="galleria"><div class="gal-riga">${voci.map((v,i)=>`<figure><img src="${src(v[0])}" alt="${v[1]}" loading="lazy"><figcaption><b>${i+1}/${voci.length}</b> ${v[1]}</figcaption></figure>`).join('')}</div></div>`;
+const fig=(k,tipo,did,alt)=>`<figure class="${tipo}"><img src="${src(k)}" alt="${alt||did}" loading="lazy" decoding="async"><figcaption>${did}</figcaption></figure>`;
+const galleria=(voci)=>`<div class="galleria"><div class="gal-riga">${voci.map((v,i)=>`<figure><img src="${src(v[0])}" alt="${v[1]}" loading="lazy" decoding="async"><figcaption><b>${i+1}/${voci.length}</b> ${v[1]}</figcaption></figure>`).join('')}</div></div>`;
 
 /* rubriche */
 const RUBRICHE=[
@@ -1409,7 +1409,7 @@ function voceHTML(t){
   const letto=leggiM('letti',[]).includes(t.id);
   const sg=leggiM('segno-'+t.id,null), inCorso=sg&&sg.pct>=3&&sg.pct<95;
   return `<div class="voce${t.cover?' con-foto':''}" data-id="${t.id}">
-    ${t.cover?`<img class="thumb" src="${src(t.cover.k)}" alt="" loading="lazy" onclick="apri('${t.id}')">`:''}
+    ${t.cover?`<img class="thumb" src="${src(t.cover.k)}" alt="" loading="lazy" decoding="async" onclick="apri('${t.id}')">`:''}
     <div class="v-testo"><div class="v-meta"><span class="cat" onclick="vaiRubrica('${t.cat}')">${esc(nomeRubrica(t.cat))}</span><span>${esc(t.aut)}</span><span>${t.min} min</span>${letto?'<span class="letto">letto</span>':inCorso?'<span class="letto">'+Math.round(sg.pct)+'%</span>':''}</div>
     <h4 onclick="apri('${t.id}')">${esc(t.tit)}</h4>
     <p onclick="apri('${t.id}')">${esc(t.dek)}</p></div></div>`;
@@ -1548,14 +1548,18 @@ function aggiornaPct(){
   cn.classList.add('cammina'); cn.classList.toggle('arrivato',pct>=99); clearTimeout(cn._t); cn._t=setTimeout(()=>cn.classList.remove('cammina'),260);
   return pct;
 }
+let scrollInCorso=false;
 addEventListener('scroll',()=>{
-  if(!b.classList.contains('leggendo'))return;
+  if(scrollInCorso||!b.classList.contains('leggendo'))return;
+  scrollInCorso=true;
+  requestAnimationFrame(()=>{scrollInCorso=false;
   const pct=aggiornaPct(), ora=Date.now();
-  if(ora-ultimo>400){ultimo=ora;
+  if(ora-ultimo>1500){ultimo=ora;
     const vecchio=leggiM('segno-'+aperto,null);
     if(!(vecchio&&vecchio.pct>=95))scriviM('segno-'+aperto,{pct,quando:ora});
     if(pct>=95){const l=leggiM('letti',[]);if(!l.includes(aperto)){l.push(aperto);scriviM('letti',l)}scriviM('segno-'+aperto,{pct:100,quando:ora})}}
   chiudiFumetto();
+  });
 },{passive:true});
 
 /* impostazioni di lettura */
