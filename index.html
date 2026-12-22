@@ -952,6 +952,9 @@ img { max-width: 100%; height: auto; }
 .testo .epigrafe p{margin:0}
 .testo .epigrafe .epigrafe-fonte{margin-top:.7em;font-style:normal;font-size:.82em}
 @media (max-width:700px){.testo .epigrafe{max-width:85%}}
+
+/* note in fondo all'articolo: più piccole */
+.testo p.nota-fondo{font-size:.8em;line-height:1.55;margin-bottom:.8em}
 </style>
 </head>
 <body>
@@ -1920,15 +1923,15 @@ function epigrafeHTML(x){
   return `<div class="epigrafe"><p>${v.split('\n').map(r=>mdInline(r.trim())).join('<br>')}</p>${f?`<p class="epigrafe-fonte">${mdInline(f)}</p>`:''}</div>`;
 }
 function mdHTML(md,id){
-  const blocchi=(md||'').replace(/\r/g,'').split(/\n\s*\n/);let h='',n=0,primo=true;
+  const blocchi=(md||'').replace(/\r/g,'').split(/\n\s*\n/);let h='',n=0,primo=true,note=false;
   for(let b of blocchi){b=b.trim();if(!b)continue;let m;
     if(m=b.match(/^\[\[foto (.*)\]\]$/s)){try{const f=JSON.parse(m[1]);h+=fig(f.src,'f-'+(f.formato||'testo'),esc(f.didascalia||''))}catch(e){}continue}
     if(m=b.match(/^\[\[galleria (.*)\]\]$/s)){try{const g=JSON.parse(m[1]);h+=galleria((g.foto||[]).map(x=>[x.src,esc(x.didascalia||'')]))}catch(e){}continue}
     if(m=b.match(/^\[\[nota (.*)\]\]$/s)){h+=`<span class="nota"><b>nota a margine ·</b> ${mdInline(m[1])}</span>`;continue}
-    if(m=b.match(/^#{2,3}\s+(.*)$/)){n++;h+=`<h2 id="${id}-${n}">${mdInline(m[1])}</h2>`;continue}
+    if(m=b.match(/^#{2,3}\s+(.*)$/)){n++;note=/^note$/i.test(m[1].trim());h+=`<h2 id="${id}-${n}"${note?' class="titolo-note"':''}>${mdInline(m[1])}</h2>`;continue}
     if(/^>/.test(b)){h+=`<blockquote><p>${mdInline(b.replace(/^>\s?/gm,''))}</p></blockquote>`;continue}
     if(/^[-*]\s/.test(b)){h+='<ul>'+b.split('\n').map(r=>`<li>${mdInline(r.replace(/^[-*]\s+/,''))}</li>`).join('')+'</ul>';continue}
-    h+=`<p${primo?' class="capolettera"':''}>${mdInline(b).replace(/\n/g,'<br>')}</p>`;primo=false;
+    h+=`<p${note?' class="nota-fondo"':primo?' class="capolettera"':''}>${mdInline(b).replace(/\n/g,'<br>')}</p>`;primo=false;
   }
   return h;
 }
