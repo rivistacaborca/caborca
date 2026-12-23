@@ -950,6 +950,8 @@ img { max-width: 100%; height: auto; }
 .testo p > img{display:block;width:100%;height:auto;margin:1.8em 0 0}
 .testo .epigrafe{margin:0 0 2.4em auto;max-width:22em;text-align:right;font-family:var(--libro);font-style:italic;font-size:.9em;line-height:1.6;color:var(--a-tenue)}
 .testo .epigrafe p{margin:0}
+.testo>blockquote:first-child{margin:0 0 2.6em}
+.testo>blockquote:first-child::after{content:"";display:block;width:48px;height:1px;background:currentColor;opacity:.45;margin:1.8em auto 0}
 .testo .epigrafe .epigrafe-fonte{margin-top:.7em;font-style:normal;font-size:.82em}
 @media (max-width:700px){.testo .epigrafe{max-width:85%}}
 
