@@ -24,7 +24,7 @@ SITO = "https://caborca.it"
 NOME = "Caborca"
 DESCRIZIONE_SITO = ("Caborca è una rivista online di letteratura: saggi, racconti, "
                     "poesie, recensioni di libri e traduzioni.")
-RUBRICHE = {"saggio": "Saggi", "contemporaneo": "Contemporaneo", "racconto": "Racconti",
+RUBRICHE = {"saggio": "Saggi", "contemporaneo": "Contemporaneo", "inchiesta": "Inchieste", "racconto": "Racconti",
             "poesia": "Poesia", "libri": "Libri"}
 
 CARTELLA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

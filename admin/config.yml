@@ -37,6 +37,7 @@ collections:
                 options:
                   - {label: Saggi, value: saggio}
                   - {label: Contemporaneo, value: contemporaneo}
+                  - {label: Inchieste, value: inchiesta}
                   - {label: Racconti, value: racconto}
                   - {label: Poesia, value: poesia}
                   - {label: Libri, value: libri}

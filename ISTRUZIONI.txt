@@ -1,0 +1,23 @@
+CABORCA - come caricare "La notte prima di Natale" e la nuova rubrica Inchieste
+
+Nella cartella ci sono:
+- index.html  il sito, con la nuova rubrica Inchieste (nel menu delle rubriche, nella striscia che scorre e in Chi siamo)
+- admin/config.yml  il pannello: ora tra le rubriche si può scegliere anche Inchieste
+- strumenti/genera_pagine.py  lo script che crea le pagine per Google, aggiornato con la nuova rubrica
+- foto/  quattro immagini (copertina con i cantori, Nast 1863, Moore e Livingston, Babbo Natale di Caborca)
+- contenuti/testi.json  l'archivio degli articoli, con "La notte prima di Natale" già aggiunto in cima
+  (data 24/12/2026, rubrica Inchieste, autore Andrea Ferronato). Gli altri articoli sono identici a quelli di adesso.
+
+Come caricarlo (circa due minuti)
+1. Apri github.com/rivistacaborca/caborca
+2. Clicca "Add file" e poi "Upload files".
+3. Trascina dentro tutto insieme: il file index.html e le cartelle admin, strumenti, foto e contenuti
+   (le cartelle intere, non i file sciolti). GitHub sostituisce i file con lo stesso nome e non tocca gli altri.
+4. In fondo scrivi un messaggio, per esempio "La notte prima di Natale e rubrica Inchieste", e clicca "Commit changes".
+5. Dopo circa un minuto l'articolo e la rubrica sono sul sito.
+
+Importante
+- Non pubblicare altri articoli dal pannello prima di aver caricato questi file, altrimenti
+  il testi.json della cartella non li contiene e li cancelleresti.
+- Se vuoi che l'articolo esca solo il 24, carica tutto il 24 mattina.
+- Dopo il caricamento puoi correggere tutto anche dal pannello (/admin) come sempre.
